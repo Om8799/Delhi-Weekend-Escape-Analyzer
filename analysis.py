@@ -14,7 +14,7 @@ import warnings
 # Suppress warnings to keep our terminal outputs clean and professional
 warnings.filterwarnings('ignore')
 
-print("🚀 Starting Phase 2: Python Advanced Temporal ETL Pipeline...\n")
+print("Starting Phase 2: Python Advanced Temporal ETL Pipeline...\n")
 
 # ==========================================
 # STEP 1: CONFIGURE FILE DIRECTORIES
@@ -25,7 +25,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_PATH = os.path.join(BASE_DIR, "data", "raw_data", "isbt_routes.csv")
 PROCESSED_PATH = os.path.join(BASE_DIR, "data", "processed", "cleaned_seasonal_data.csv")
 
-print(f"📁 Loading raw baseline travel routes from: RAW_PATH {RAW_PATH}")
+print(f"Loading raw baseline travel routes from: RAW_PATH {RAW_PATH}")
 df = pd.read_csv(RAW_PATH)
 print(df.head, "\n")
 
@@ -34,7 +34,7 @@ print(df.head, "\n")
 # ==========================================
 
 # Defining 12-month calendar mapping table
-print("📅 12-month calendar")
+print("12-month calendar")
 months_df = pd.DataFrame({
     'Month_Num': range(1, 13),
     'Month_Name': ['January', 'February', 'March', 'April', 'May', 'June', 
@@ -47,7 +47,7 @@ print(months_df, "\n")
 df['key'] = 1
 months_df['key'] = 1
 expanded_df = pd.merge(df, months_df, on='key').drop('key', axis=1)
-print(f"🔄 Cross-join complete: Expanded 24 base rows into {expanded_df.shape[0]} seasonal records.")
+print(f"Cross-join complete: Expanded 24 base rows into {expanded_df.shape[0]} seasonal records.")
 print(expanded_df)
 
 # ==========================================
@@ -80,7 +80,7 @@ def calculate_weather_multiplier(row):
         
     return 1.0 # Standard baseline weather conditions
 
-print("🌡️ Calculating weather suitability coefficients...")
+print("Calculating weather suitability coefficients...")
 expanded_df['Weather_Multiplier'] = expanded_df.apply(calculate_weather_multiplier, axis=1)
 print(expanded_df,"\n")
 # ==========================================
@@ -157,8 +157,8 @@ expanded_df['Value_Per_Rupee'] = (expanded_df['Rating'] / expanded_df['Avg_Bus_F
 os.makedirs(os.path.dirname(PROCESSED_PATH), exist_ok=True)
 expanded_df.to_csv(PROCESSED_PATH, index=False)
 
-print("\n🎉 ETL PIPELINE EXECUTED SUCCESSFULLY!")
-print(f"📁 Processed dataset saved to: {PROCESSED_PATH} \n")
+print("\n ETL PIPELINE EXECUTED SUCCESSFULLY!")
+print(f"Processed dataset saved to: {PROCESSED_PATH} \n")
 print("The Final Expaned DataFrame")
 print(expanded_df, "\n")
 print("\n--- SAMPLE RECOMMENDER PREVIEW (First 5 Rows) ---")
